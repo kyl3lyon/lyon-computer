@@ -29,36 +29,39 @@
  * Custom font-face declarations replacing the system fonts defined in WDS
  * ============================================================================ */
 
-/* Regular weight font - replaces WDS's default Univers/system fonts */
+/* TX-02 Berkeley Mono Condensed.
+ * Regular covers body text, including the theme's 450.
+ * SemiBold covers emphasis, including the theme's 600. */
 @font-face {
     font-family: 'CustomFont';
-    src: url('../fonts/Regular.ttf') format('truetype');
-    font-weight: normal;
+    src: url('../fonts/BerkeleyMono-Condensed.ttf') format('truetype');
+    font-weight: 100 500;
     font-style: normal;
+    font-display: swap;
 }
 
-/* Bold weight font - for headings and emphasis */
 @font-face {
     font-family: 'CustomFont';
-    src: url('../fonts/Bold.ttf') format('truetype');
-    font-weight: bold;
+    src: url('../fonts/BerkeleyMono-SemiBold-Condensed.ttf') format('truetype');
+    font-weight: 600 900;
     font-style: normal;
+    font-display: swap;
 }
 
-/* Italic/Oblique style - for emphasis and quotes */
 @font-face {
     font-family: 'CustomFont';
-    src: url('../fonts/Oblique.ttf') format('truetype');
-    font-weight: normal;
+    src: url('../fonts/BerkeleyMono-Condensed-Oblique.ttf') format('truetype');
+    font-weight: 100 500;
     font-style: italic;
+    font-display: swap;
 }
 
-/* Bold-Italic combination - for strong emphasis */
 @font-face {
     font-family: 'CustomFont';
-    src: url('../fonts/Bold-Oblique.ttf') format('truetype');
-    font-weight: bold;
+    src: url('../fonts/BerkeleyMono-SemiBold-Condensed-Oblique.ttf') format('truetype');
+    font-weight: 600 900;
     font-style: italic;
+    font-display: swap;
 }
 
 
@@ -69,12 +72,17 @@
 
 /* OVERRIDE: Adjusts body padding and font from WDS defaults
  * - Changes padding from WDS's responsive padding to fixed 1rem/1.5rem
- * - Replaces WDS's font stack with CustomFont
- * - Sets explicit font-size to 100% (16px base) vs WDS's 15px root */
+ * - Replaces WDS's font stack with TX-02 Berkeley Mono Condensed
+ * - Sets explicit font-size to 100% (16px base) vs WDS's 15px root
+ * - Renders the condensed cut at its designed width */
 body {
     padding: 1rem 1.5rem;
     font-size: 100%;
     font-family: 'CustomFont', sans-serif;
+    /* The condensed cut already carries its width. Don't also
+       apply WDS's 95% font-stretch on top of it. */
+    font-stretch: normal;
+    font-synthesis: none;
 }
 
 /* OVERRIDE: Normalizes heading sizes to 1em (16px) 
@@ -181,15 +189,26 @@ hr {
     width: auto;
 }
 
-/* CUSTOM: First column fixed width, uniform across all tables */
+/* First column is just wide enough for the longest label word
+   ("Occupations", 12ch) plus the cell's own padding. */
 .table-compact-labels td:first-child {
-    width: 10em;
-    padding-right: 1.7em;
+    width: calc(12ch + 0.6rem + 0.6ch);
+    padding-right: 0.6ch;
 }
 
 /* CUSTOM: Constrains table width to 70% of container */
 .table-auto-wide {
     max-width: 70%;
+}
+
+/* Keep a list table at the homepage width. Narrow windows scroll
+   sideways instead of squeezing the title into more lines. */
+.table-static {
+    overflow-x: auto;
+}
+
+.table-static > .table {
+    min-width: 36em;
 }
 
 /* --- PANEL & CARD CUSTOMIZATIONS --- */
@@ -233,6 +252,28 @@ hr {
 }
 
 /* --- BUTTON CUSTOMIZATIONS --- */
+
+/* Center the label. The theme line-height is taller than the button,
+   and this font's glyphs sit low in that line box. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    top: 0;
+}
+
+/* The theme's table cells are padded on top only (4.5px 9px 0).
+   Replace that shorthand so a button has the same space below it. */
+.table th.measure-6,
+.table td.link-cell {
+    text-align: center;
+}
+
+.table td.link-cell {
+    padding: var(--padding-md) var(--padding-xl);
+    line-height: 1;
+}
 
 /* CUSTOM: Ensures button link colors persist after being visited */
 .btn.white:visited {
@@ -370,8 +411,12 @@ p.compact-line {
 
 /* CUSTOM: Monospace font utility
  * Provides code/terminal font styling */
+code,
+kbd,
+pre,
+samp,
 .mono {
-    font-family: 'SF Mono', 'Segoe UI Mono', 'Roboto Mono', Menlo, Courier, monospace;
+    font-family: 'CustomFont', ui-monospace, monospace;
 }
 
 

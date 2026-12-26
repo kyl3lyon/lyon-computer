@@ -2,19 +2,20 @@
 layout: layouts/base.njk
 title: Kyle Lyon / Site Index
 crumb: Site Index
+main_class: measure-60 measure-36-tablet responsive-24-phone
 ---
 <div class="columns bottom-2">
-  <div class="column">
+  <div class="column flex-measure-60">
     <h2>Chronological</h2>
-    <div>
+    <div class="table-static">
       <table class="table table-compact-labels">
-        <thead><tr><th>Date</th><th>Title</th><th class="measure-10 hide-phone">Category</th></tr></thead>
+        <thead><tr><th>Date</th><th>Title</th><th class="measure-10">Category</th></tr></thead>
         <tbody>
           {% for item in collections.allPosts %}
           <tr>
             <td><time datetime="{{ item.date | date('yyyy-MM-dd') }}">{{ item.date | date('yyyy-MM-dd') }}</time></td>
             <td><a href="{{ item.url }}">{{ item.data.title }}</a></td>
-            <td class="hide-phone">{{ item.data.type | capitalize }}</td>
+            <td>{{ item.data.type | capitalize }}</td>
           </tr>
           {% endfor %}
         </tbody>
